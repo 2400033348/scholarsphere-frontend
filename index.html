@@ -1,0 +1,2149 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScholarSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="0c4c83f559ca6298===
+:root{
+  --ink:#0f172a;
+  --ink-2:#1e293b;
+  --mist:#f5f4f0;
+  --mist-2:#ebe9e2;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --card:#ffffff;
+  --teal:#1d4ed8;
+  --teal-d:#1e40af;
+  --teal-bright:#3b82f6;
+  --teal-l:#eff6ff;
+  --red:#dc2626;
+  --red-l:#fef2f2;
+  --amber:#b45309;
+  --amber-l:#fffbeb;
+  --muted:#64748b;
+  --r:14px;
+  --sh-1:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.04);
+  --sh-2:0 0 0 1px rgba(15,23,42,.05),0 28px 60px -14px rgba(15,23,42,.22),0 6px 20px rgba(15,23,42,.06);
+  --serif:&#34;Newsreader&#34;,&#34;Iowan Old Style&#34;,&#34;Palatino Linotype&#34;,Georgia,serif;
+  --sans:&#34;Plus Jakarta Sans&#34;,&#34;Segoe UI&#34;,system-ui,-apple-system,Roboto,sans-serif;
+  --mono:&#34;JetBrains Mono&#34;,ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--mist);
+  background-image:
+    radial-gradient(900px 500px at 14% -6%,rgba(29,78,216,.07),transparent 65%),
+    radial-gradient(800px 460px at 88% 105%,rgba(180,83,9,.06),transparent 60%),
+    radial-gradient(rgba(15,23,42,.06) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,24px 24px;
+  color:var(--ink);
+  font:15px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.015em}
+h2{font-size:28px;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Buttons */
+button{
+  cursor:pointer;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  border-radius:10px;
+  padding:8px 15px;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.3;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease;
+}
+button:hover{border-color:#94a3b8;background:#f8fafc;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+button:active{transform:translateY(1px)}
+button.pri{
+  background:linear-gradient(180deg,#2563eb 0%,var(--teal) 100%);
+  border-color:var(--teal);
+  color:#fff;
+  box-shadow:0 1px 2px rgba(29,78,216,.3),inset 0 1px 0 rgba(255,255,255,.2);
+}
+button.pri:hover{
+  background:linear-gradient(180deg,var(--teal) 0%,var(--teal-d) 100%);
+  border-color:var(--teal-d);
+  box-shadow:0 8px 20px -4px rgba(29,78,216,.35),inset 0 1px 0 rgba(255,255,255,.14);
+}
+button.del{color:var(--red);border-color:#fecaca;background:#fff}
+button.del:hover{background:var(--red-l);border-color:#fca5a5;box-shadow:none}
+:focus-visible{outline:3px solid rgba(29,78,216,.28);outline-offset:2px}
+
+/* Form fields */
+label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:18px 0 6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  background:#f8fafc;
+  font-size:14.5px;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.03);
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+input:hover,select:hover,textarea:hover{border-color:#94a3b8;background:#fff}
+input:focus,select:focus,textarea:focus{
+  outline:0;
+  background:#fff;
+  border-color:var(--teal);
+  box-shadow:0 0 0 3.5px rgba(29,78,216,.14),inset 0 1px 2px rgba(15,23,42,.02);
+}
+select{
+  appearance:none;
+  padding-right:36px;
+  background:#f8fafc url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;12&#39; height=&#39;8&#39; fill=&#39;none&#39; stroke=&#39;%2364748b&#39; stroke-width=&#39;2&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;%3E%3Cpath d=&#39;M1.5 1.5L6 6l4.5-4.5&#39;/%3E%3C/svg%3E&#34;) no-repeat right 13px center;
+}
+select:hover,select:focus{
+  background-color:#fff;
+}
+textarea{resize:vertical;min-height:88px}
+
+/* Header */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  box-shadow:inset 0 3px 0 var(--teal),0 1px 3px rgba(15,23,42,.04);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:28px;
+  padding:0 32px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-size:23px;
+  padding:17px 0 15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--ink);
+}
+.brand::before{
+  content:&#34;&#34;;
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  background:var(--teal);
+  box-shadow:0 0 0 4px rgba(29,78,216,.12);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+nav{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center}
+nav button{
+  background:none;
+  border:0;
+  border-radius:8px;
+  color:var(--muted);
+  padding:7px 13px;
+  font-size:13.5px;
+  font-weight:600;
+  box-shadow:none;
+}
+nav button:hover{background:#f1f5f9;color:var(--ink);box-shadow:none}
+nav button.on{background:var(--teal-l);color:var(--teal-d);box-shadow:none}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px}
+#uname{font-weight:600;color:var(--ink)}
+.badge{
+  background:#f1f5f9;
+  color:var(--ink-2);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px 10px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.who button{
+  background:#fff;
+  color:var(--ink-2);
+  border-color:var(--line-strong);
+  padding:6px 12px;
+  font-size:13px;
+  border-radius:8px;
+}
+.who button:hover{background:#f8fafc;border-color:#94a3b8}
+
+/* Layout */
+main{max-width:1160px;margin:36px auto;padding:0 24px}
+.bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding-bottom:16px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.bar h2{margin-right:auto}
+.bar input{
+  max-width:320px;
+  border-radius:999px;
+  padding:9px 16px 9px 38px;
+  background:#fff url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;15&#39; height=&#39;15&#39; fill=&#39;none&#39; stroke=&#39;%2394a3b8&#39; stroke-width=&#39;2&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;%3E%3Ccircle cx=&#39;6.5&#39; cy=&#39;6.5&#39; r=&#39;5&#39;/%3E%3Cpath d=&#39;M10.5 10.5L14 14&#39;/%3E%3C/svg%3E&#34;) no-repeat 14px center;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.bar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-btn.active{background:var(--teal-l);border-color:rgba(29,78,216,.3);color:var(--teal-d)}
+.filter-count{
+  background:var(--teal);
+  color:#fff;
+  border-radius:999px;
+  padding:1px 7px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+
+/* Advanced Search &amp; Filter Bar */
+.adv-bar{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:18px 20px;
+  margin-bottom:18px;
+  box-shadow:var(--sh-1);
+  animation:pop .14s ease-out;
+}
+.adv-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr auto;
+  gap:16px;
+  align-items:end;
+}
+.adv-field label{margin:0 0 6px}
+.type-pills{display:flex;gap:6px;flex-wrap:wrap}
+.type-pills button{
+  padding:7px 12px;
+  font-size:12.5px;
+  border-radius:999px;
+  background:#f8fafc;
+  border-color:var(--line);
+  color:var(--muted);
+}
+.type-pills button:hover{background:#f1f5f9;color:var(--ink)}
+.type-pills button.on{
+  background:var(--teal-l);
+  border-color:rgba(29,78,216,.35);
+  color:var(--teal-d);
+}
+.year-range{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.year-range span{color:var(--muted);font-size:13px}
+.results-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line-strong);
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-2);
+}
+.chip button{
+  border:0;
+  background:none;
+  padding:0 2px;
+  font-size:14px;
+  line-height:1;
+  color:var(--muted);
+  box-shadow:none;
+}
+.chip button:hover{color:var(--red);background:none;box-shadow:none}
+@media (max-width:900px){
+  .adv-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .adv-grid{grid-template-columns:1fr}
+}
+
+/* Catalog Stats &amp; View Toggle */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:14px 18px;
+  box-shadow:var(--sh-1);
+  cursor:pointer;
+  transition:border-color .15s ease,transform .12s ease,box-shadow .15s ease;
+}
+.stat:hover{border-color:#94a3b8;transform:translateY(-1px)}
+.stat.on{border-color:var(--teal);background:var(--teal-l)}
+.stat-k{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stat-v{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:4px}
+.view-toggle{
+  display:inline-flex;
+  background:#f1f5f9;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:3px;
+  gap:2px;
+}
+.view-toggle button{
+  border:0;
+  background:none;
+  padding:5px 11px;
+  font-size:12.5px;
+  border-radius:7px;
+  color:#475569;
+  box-shadow:none;
+}
+.view-toggle button:hover{background:none;color:var(--ink);box-shadow:none}
+.view-toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+
+/* Editorial Book Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--teal);
+  border-radius:var(--r);
+  padding:20px;
+  box-shadow:var(--sh-1);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(15,23,42,.14)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-year{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card-desc{
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.5;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  flex:1;
+}
+.card-act{display:flex;gap:8px;padding-top:12px;border-top:1px solid #f1f5f9;margin-top:auto}
+.card-act button{padding:6px 12px;font-size:13px}
+.card-act .pri{flex:1}
+
+/* Loading Skeleton */
+.skel-wrap{display:grid;gap:12px;padding:24px}
+.skel{
+  height:18px;
+  border-radius:8px;
+  background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.4s infinite linear;
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (max-width:960px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+}
+
+/* Tables */
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:var(--sh-1);
+  overflow:auto;
+}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+th{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  background:#f8fafc;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+table tr{transition:background .12s ease}
+tr:hover td{background:#f8fafc}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--mono);color:var(--muted);font-size:12.5px}
+td.act{white-space:nowrap;text-align:right}
+td.act button{margin-left:6px;padding:6px 13px;font-size:13px;border-radius:8px}
+.t{font-family:var(--serif);font-size:18.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.empty{padding:56px 24px;text-align:center;color:var(--muted);font-size:15px}
+
+/* Tags */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  padding:3px 10px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  background:var(--teal-l);
+  color:var(--teal-d);
+  border:1px solid rgba(29,78,216,.18);
+}
+.tag.no{background:var(--red-l);color:var(--red);border-color:rgba(220,38,38,.2)}
+.tag.warn{background:var(--amber-l);color:var(--amber);border-color:rgba(180,83,9,.2)}
+
+/* Sign-in page */
+.auth{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  max-width:980px;
+  min-height:580px;
+  margin:min(8vh,68px) auto;
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--sh-2);
+  border:0;
+  padding:0;
+}
+.auth-hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(540px 400px at 95% 105%,rgba(59,130,246,.32),transparent 65%),
+    radial-gradient(380px 300px at 0% 0%,rgba(245,158,11,.12),transparent 60%),
+    linear-gradient(160deg,#0b1120 0%,#111c33 55%,#1e3a8a 135%);
+  color:#fff;
+  padding:52px 46px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.auth-hero::before{
+  content:&#34;&#34;;
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.auth-hero::after{
+  content:&#34;&#34;;
+  position:absolute;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+  right:-90px;
+  bottom:-90px;
+  pointer-events:none;
+}
+.auth-logo{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font-family:var(--serif);
+  font-size:38px;
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.08;
+  padding-bottom:24px;
+  margin-bottom:26px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  color:#fff;
+}
+.auth-logo-mark{
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  background:linear-gradient(145deg,rgba(59,130,246,.32),rgba(29,78,216,.18));
+  border:1px solid rgba(147,197,253,.35);
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);
+  color:#93c5fd;
+}
+.auth-logo-text{display:flex;flex-direction:column;gap:4px}
+.auth-logo-sub{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#93c5fd;
+  opacity:.9;
+}
+.auth-hero h2{
+  position:relative;
+  font-size:24px;
+  font-weight:500;
+  line-height:1.25;
+  margin-bottom:10px;
+  letter-spacing:-.01em;
+  color:#f1f5f9;
+}
+.auth-hero p{
+  position:relative;
+  margin:0 0 30px;
+  color:#cbd5e1;
+  font-size:15.5px;
+  line-height:1.55;
+  max-width:34ch;
+}
+.auth-hero ul{
+  position:relative;
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:12px;
+  color:#e2e8f0;
+  font-size:14px;
+}
+.auth-hero li{padding-left:32px;position:relative;line-height:1.45}
+.auth-hero li::before{
+  content:&#34;✓&#34;;
+  position:absolute;
+  left:0;
+  top:1px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:rgba(96,165,250,.2);
+  border:1px solid rgba(96,165,250,.45);
+  color:#93c5fd;
+  font-size:11px;
+  font-weight:700;
+  text-align:center;
+  line-height:18px;
+}
+.auth-card{
+  padding:52px 46px 42px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:#fff;
+}
+.auth-card::after{
+  content:&#34;Protected by JWT authentication &amp; role-based permissions&#34;;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+.auth-card h1{font-size:32px;letter-spacing:-.02em;color:var(--ink)}
+.auth-card .sub{margin-top:4px;font-size:14px}
+.tabs{
+  display:flex;
+  margin:24px 0 6px;
+  background:#f1f5f9;
+  border-radius:11px;
+  padding:4px;
+  border:1px solid var(--line);
+}
+.tabs button{
+  flex:1;
+  border:0;
+  border-radius:8px;
+  background:none;
+  padding:8px 12px;
+  color:#475569;
+  font-size:13.5px;
+  font-weight:600;
+  box-shadow:none;
+}
+.tabs button:hover{background:none;color:var(--ink);box-shadow:none}
+.tabs button.on{
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 1px 3px rgba(15,23,42,.08),0 1px 1px rgba(15,23,42,.04);
+}
+.pw{position:relative}
+.pw input{padding-right:68px}
+.eye{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:var(--teal);
+  font-size:12.5px;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:7px;
+  box-shadow:none;
+}
+.eye:hover{background:var(--teal-l);border:0;box-shadow:none}
+.eye:active{transform:translateY(-50%)}
+.cap{display:flex;gap:8px;align-items:center}
+.capq{flex:none;min-width:104px;justify-content:center;text-align:center;padding:10px 12px;border-radius:10px;background:#f1f5f9;border:1px dashed var(--line-strong);font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:2px;user-select:none}
+.cap input{flex:1}
+.cap button{padding:10px 14px}
+.auth-card .pri{
+  width:100%;
+  margin-top:26px;
+  padding:12px 16px;
+  font-size:15px;
+  border-radius:11px;
+}
+
+@media (max-width:760px){
+  .auth{grid-template-columns:1fr;margin:4vh 14px;min-height:0}
+  .auth-hero{padding:28px 24px}
+  .auth-hero ul{display:none}
+  .auth-hero h2{font-size:26px}
+  .auth-logo{margin-bottom:16px;padding-bottom:14px}
+  .auth-card{padding:30px 24px}
+}
+
+/* Dialogs */
+dialog{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:28px 30px;
+  width:min(520px,92vw);
+  box-shadow:var(--sh-2);
+  background:#fff;
+  animation:pop .18s cubic-bezier(.16,1,.3,1);
+}
+dialog::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(4px)}
+dialog h2{font-size:24px;margin-bottom:4px;color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:26px}
+.kv{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:10px 16px;
+  margin-top:18px;
+  padding:16px 18px;
+  background:#f8fafc;
+  border:1px solid var(--line);
+  border-radius:12px;
+  font-size:14.5px;
+}
+.kv b{
+  color:var(--muted);
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding-top:3px;
+}
+
+/* Protected PDF viewer: full-window */
+dialog.wide{position:fixed;inset:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:0;overflow:hidden;background:#e2e8f0;animation:none}
+dialog.wide[open]{display:flex;flex-direction:column}
+.vbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.vbar h2{font-size:20px;margin:0}
+.vbar .sub{margin:0;font-size:12.5px}
+.viewer{flex:1 1 auto;min-height:0;overflow:auto;padding:16px;background:#e2e8f0;user-select:none;-webkit-user-select:none;transition:filter .15s}
+.viewer.blur{filter:blur(22px)}
+.vpage{display:block;width:100%;max-width:900px;height:auto;margin:0 auto 12px;background:#fff;box-shadow:var(--sh-1);pointer-events:none;-webkit-user-drag:none;min-height:200px}
+@media print{body{display:none!important}}
+
+/* Multi-book picker */
+.pick{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:6px}
+.pick label{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.pick label:hover{background:#fff}
+.pick label.off{opacity:.55;cursor:not-allowed}
+.pick input{width:auto;padding:0;box-shadow:none;accent-color:var(--teal)}
+.pick-tools{display:flex;gap:8px;margin:6px 0 8px}
+.pick-tools button{padding:4px 10px;font-size:12px}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:26px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:#fff;
+  padding:12px 22px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:500;
+  max-width:90vw;
+  display:none;
+  z-index:99;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--sh-2);
+  animation:rise .2s cubic-bezier(.16,1,.3,1);
+}
+#toast.err{background:var(--red);border-color:rgba(255,255,255,.2)}
+.hide{display:none!important}
+
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Small screens */
+@media (max-width:640px){
+  header{padding:0 16px;gap:8px}
+  .brand{width:100%;padding:14px 0 0}
+  nav button{padding:8px 10px}
+  .who{width:100%;justify-content:space-between;padding-bottom:10px}
+  main{margin:20px auto;padding:0 14px}
+  .bar input{max-width:none;width:100%}
+  th,td{padding:12px}
+  .kv{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+">
+:root{
+  --ink:#0f172a;
+  --ink-2:#1e293b;
+  --mist:#f5f4f0;
+  --mist-2:#ebe9e2;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --card:#ffffff;
+  --teal:#1d4ed8;
+  --teal-d:#1e40af;
+  --teal-bright:#3b82f6;
+  --teal-l:#eff6ff;
+  --red:#dc2626;
+  --red-l:#fef2f2;
+  --amber:#b45309;
+  --amber-l:#fffbeb;
+  --muted:#64748b;
+  --r:14px;
+  --sh-1:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.04);
+  --sh-2:0 0 0 1px rgba(15,23,42,.05),0 28px 60px -14px rgba(15,23,42,.22),0 6px 20px rgba(15,23,42,.06);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:1024px;
+  background-color:var(--mist);
+  background-image:
+    radial-gradient(900px 500px at 14% -6%,rgba(29,78,216,.07),transparent 65%),
+    radial-gradient(800px 460px at 88% 105%,rgba(180,83,9,.06),transparent 60%),
+    radial-gradient(rgba(15,23,42,.06) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,24px 24px;
+  color:var(--ink);
+  font:15px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.015em}
+h2{font-size:28px;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Buttons */
+button{
+  cursor:pointer;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  border-radius:10px;
+  padding:8px 15px;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.3;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease;
+}
+button:hover{border-color:#94a3b8;background:#f8fafc;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+button:active{transform:translateY(1px)}
+button.pri{
+  background:linear-gradient(180deg,#2563eb 0%,var(--teal) 100%);
+  border-color:var(--teal);
+  color:#fff;
+  box-shadow:0 1px 2px rgba(29,78,216,.3),inset 0 1px 0 rgba(255,255,255,.2);
+}
+button.pri:hover{
+  background:linear-gradient(180deg,var(--teal) 0%,var(--teal-d) 100%);
+  border-color:var(--teal-d);
+  box-shadow:0 8px 20px -4px rgba(29,78,216,.35),inset 0 1px 0 rgba(255,255,255,.14);
+}
+button.del{color:var(--red);border-color:#fecaca;background:#fff}
+button.del:hover{background:var(--red-l);border-color:#fca5a5;box-shadow:none}
+:focus-visible{outline:3px solid rgba(29,78,216,.28);outline-offset:2px}
+
+/* Form fields */
+label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:18px 0 6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  background:#f8fafc;
+  font-size:14.5px;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.03);
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+input:hover,select:hover,textarea:hover{border-color:#94a3b8;background:#fff}
+input:focus,select:focus,textarea:focus{
+  outline:0;
+  background:#fff;
+  border-color:var(--teal);
+  box-shadow:0 0 0 3.5px rgba(29,78,216,.14),inset 0 1px 2px rgba(15,23,42,.02);
+}
+select{
+  appearance:none;
+  padding-right:36px;
+  background:#f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 13px center;
+}
+select:hover,select:focus{
+  background-color:#fff;
+}
+textarea{resize:vertical;min-height:88px}
+
+/* Header */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  box-shadow:inset 0 3px 0 var(--teal),0 1px 3px rgba(15,23,42,.04);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:28px;
+  padding:0 32px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-size:23px;
+  padding:17px 0 15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--ink);
+}
+.brand::before{
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  background:var(--teal);
+  box-shadow:0 0 0 4px rgba(29,78,216,.12);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+nav{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center}
+nav button{
+  background:none;
+  border:0;
+  border-radius:8px;
+  color:var(--muted);
+  padding:7px 13px;
+  font-size:13.5px;
+  font-weight:600;
+  box-shadow:none;
+}
+nav button:hover{background:#f1f5f9;color:var(--ink);box-shadow:none}
+nav button.on{background:var(--teal-l);color:var(--teal-d);box-shadow:none}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px}
+#uname{font-weight:600;color:var(--ink)}
+.badge{
+  background:#f1f5f9;
+  color:var(--ink-2);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px 10px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.who button{
+  background:#fff;
+  color:var(--ink-2);
+  border-color:var(--line-strong);
+  padding:6px 12px;
+  font-size:13px;
+  border-radius:8px;
+}
+.who button:hover{background:#f8fafc;border-color:#94a3b8}
+
+/* Layout */
+main{max-width:1160px;margin:36px auto;padding:0 24px}
+.bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding-bottom:16px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.bar h2{margin-right:auto}
+.bar input{
+  max-width:320px;
+  border-radius:999px;
+  padding:9px 16px 9px 38px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5L14 14'/%3E%3C/svg%3E") no-repeat 14px center;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.bar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-btn.active{background:var(--teal-l);border-color:rgba(29,78,216,.3);color:var(--teal-d)}
+.filter-count{
+  background:var(--teal);
+  color:#fff;
+  border-radius:999px;
+  padding:1px 7px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+}
+
+/* Advanced Search & Filter Bar */
+.adv-bar{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:18px 20px;
+  margin-bottom:18px;
+  box-shadow:var(--sh-1);
+  animation:pop .14s ease-out;
+}
+.adv-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr auto;
+  gap:16px;
+  align-items:end;
+}
+.adv-field label{margin:0 0 6px}
+.type-pills{display:flex;gap:6px;flex-wrap:wrap}
+.type-pills button{
+  padding:7px 12px;
+  font-size:12.5px;
+  border-radius:999px;
+  background:#f8fafc;
+  border-color:var(--line);
+  color:var(--muted);
+}
+.type-pills button:hover{background:#f1f5f9;color:var(--ink)}
+.type-pills button.on{
+  background:var(--teal-l);
+  border-color:rgba(29,78,216,.35);
+  color:var(--teal-d);
+}
+.year-range{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.year-range span{color:var(--muted);font-size:13px}
+.results-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line-strong);
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-2);
+}
+.chip button{
+  border:0;
+  background:none;
+  padding:0 2px;
+  font-size:14px;
+  line-height:1;
+  color:var(--muted);
+  box-shadow:none;
+}
+.chip button:hover{color:var(--red);background:none;box-shadow:none}
+@media (max-width:900px){
+  .adv-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .adv-grid{grid-template-columns:1fr}
+}
+
+/* Catalog Stats & View Toggle */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:14px 18px;
+  box-shadow:var(--sh-1);
+  cursor:pointer;
+  transition:border-color .15s ease,transform .12s ease,box-shadow .15s ease;
+}
+.stat:hover{border-color:#94a3b8;transform:translateY(-1px)}
+.stat.on{border-color:var(--teal);background:var(--teal-l)}
+.stat-k{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stat-v{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:4px}
+.view-toggle{
+  display:inline-flex;
+  background:#f1f5f9;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:3px;
+  gap:2px;
+}
+.view-toggle button{
+  border:0;
+  background:none;
+  padding:5px 11px;
+  font-size:12.5px;
+  border-radius:7px;
+  color:#475569;
+  box-shadow:none;
+}
+.view-toggle button:hover{background:none;color:var(--ink);box-shadow:none}
+.view-toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+
+/* Editorial Book Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--teal);
+  border-radius:var(--r);
+  padding:20px;
+  box-shadow:var(--sh-1);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(15,23,42,.14)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-year{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card-desc{
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.5;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  flex:1;
+}
+.card-act{display:flex;gap:8px;padding-top:12px;border-top:1px solid #f1f5f9;margin-top:auto}
+.card-act button{padding:6px 12px;font-size:13px}
+.card-act .pri{flex:1}
+
+/* Loading Skeleton */
+.skel-wrap{display:grid;gap:12px;padding:24px}
+.skel{
+  height:18px;
+  border-radius:8px;
+  background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.4s infinite linear;
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (max-width:960px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+}
+
+/* Tables */
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:var(--sh-1);
+  overflow:auto;
+}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+th{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  background:#f8fafc;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+table tr{transition:background .12s ease}
+tr:hover td{background:#f8fafc}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--mono);color:var(--muted);font-size:12.5px}
+td.act{white-space:nowrap;text-align:right}
+td.act button{margin-left:6px;padding:6px 13px;font-size:13px;border-radius:8px}
+.t{font-family:var(--serif);font-size:18.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.empty{padding:56px 24px;text-align:center;color:var(--muted);font-size:15px}
+
+/* Tags */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  padding:3px 10px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  background:var(--teal-l);
+  color:var(--teal-d);
+  border:1px solid rgba(29,78,216,.18);
+}
+.tag.no{background:var(--red-l);color:var(--red);border-color:rgba(220,38,38,.2)}
+.tag.warn{background:var(--amber-l);color:var(--amber);border-color:rgba(180,83,9,.2)}
+
+/* Sign-in page */
+.auth{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  max-width:980px;
+  min-height:580px;
+  margin:min(81px,68px) auto;
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--sh-2);
+  border:0;
+  padding:0;
+}
+.auth-hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(540px 400px at 95% 105%,rgba(59,130,246,.32),transparent 65%),
+    radial-gradient(380px 300px at 0% 0%,rgba(245,158,11,.12),transparent 60%),
+    linear-gradient(160deg,#0b1120 0%,#111c33 55%,#1e3a8a 135%);
+  color:#fff;
+  padding:52px 46px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.auth-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.auth-hero::after{
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+  right:-90px;
+  bottom:-90px;
+  pointer-events:none;
+}
+.auth-logo{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font-family:var(--serif);
+  font-size:38px;
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.08;
+  padding-bottom:24px;
+  margin-bottom:26px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  color:#fff;
+}
+.auth-logo-mark{
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  background:linear-gradient(145deg,rgba(59,130,246,.32),rgba(29,78,216,.18));
+  border:1px solid rgba(147,197,253,.35);
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);
+  color:#93c5fd;
+}
+.auth-logo-text{display:flex;flex-direction:column;gap:4px}
+.auth-logo-sub{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#93c5fd;
+  opacity:.9;
+}
+.auth-hero h2{
+  position:relative;
+  font-size:24px;
+  font-weight:500;
+  line-height:1.25;
+  margin-bottom:10px;
+  letter-spacing:-.01em;
+  color:#f1f5f9;
+}
+.auth-hero p{
+  position:relative;
+  margin:0 0 30px;
+  color:#cbd5e1;
+  font-size:15.5px;
+  line-height:1.55;
+  max-width:34ch;
+}
+.auth-hero ul{
+  position:relative;
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:12px;
+  color:#e2e8f0;
+  font-size:14px;
+}
+.auth-hero li{padding-left:32px;position:relative;line-height:1.45}
+.auth-hero li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  top:1px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:rgba(96,165,250,.2);
+  border:1px solid rgba(96,165,250,.45);
+  color:#93c5fd;
+  font-size:11px;
+  font-weight:700;
+  text-align:center;
+  line-height:18px;
+}
+.auth-card{
+  padding:52px 46px 42px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:#fff;
+}
+.auth-card::after{
+  content:"Protected by JWT authentication & role-based permissions";
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+.auth-card h1{font-size:32px;letter-spacing:-.02em;color:var(--ink)}
+.auth-card .sub{margin-top:4px;font-size:14px}
+.tabs{
+  display:flex;
+  margin:24px 0 6px;
+  background:#f1f5f9;
+  border-radius:11px;
+  padding:4px;
+  border:1px solid var(--line);
+}
+.tabs button{
+  flex:1;
+  border:0;
+  border-radius:8px;
+  background:none;
+  padding:8px 12px;
+  color:#475569;
+  font-size:13.5px;
+  font-weight:600;
+  box-shadow:none;
+}
+.tabs button:hover{background:none;color:var(--ink);box-shadow:none}
+.tabs button.on{
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 1px 3px rgba(15,23,42,.08),0 1px 1px rgba(15,23,42,.04);
+}
+.pw{position:relative}
+.pw input{padding-right:68px}
+.eye{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:var(--teal);
+  font-size:12.5px;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:7px;
+  box-shadow:none;
+}
+.eye:hover{background:var(--teal-l);border:0;box-shadow:none}
+.eye:active{transform:translateY(-50%)}
+.cap{display:flex;gap:8px;align-items:center}
+.capq{flex:none;min-width:104px;justify-content:center;text-align:center;padding:10px 12px;border-radius:10px;background:#f1f5f9;border:1px dashed var(--line-strong);font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:2px;user-select:none}
+.cap input{flex:1}
+.cap button{padding:10px 14px}
+.auth-card .pri{
+  width:100%;
+  margin-top:26px;
+  padding:12px 16px;
+  font-size:15px;
+  border-radius:11px;
+}
+
+@media (max-width:760px){
+  .auth{grid-template-columns:1fr;margin:40px 14px;min-height:0}
+  .auth-hero{padding:28px 24px}
+  .auth-hero ul{display:none}
+  .auth-hero h2{font-size:26px}
+  .auth-logo{margin-bottom:16px;padding-bottom:14px}
+  .auth-card{padding:30px 24px}
+}
+
+/* Dialogs */
+dialog{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:28px 30px;
+  width:min(520px,92vw);
+  box-shadow:var(--sh-2);
+  background:#fff;
+  animation:pop .18s cubic-bezier(.16,1,.3,1);
+}
+dialog::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(4px)}
+dialog h2{font-size:24px;margin-bottom:4px;color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:26px}
+.kv{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:10px 16px;
+  margin-top:18px;
+  padding:16px 18px;
+  background:#f8fafc;
+  border:1px solid var(--line);
+  border-radius:12px;
+  font-size:14.5px;
+}
+.kv b{
+  color:var(--muted);
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding-top:3px;
+}
+
+/* Protected PDF viewer: full-window */
+dialog.wide{position:fixed;inset:0;margin:0;width:100vw;max-width:100vw;height:1024px;height:1024px;max-height:1024px;border:0;border-radius:0;padding:0;overflow:hidden;background:#e2e8f0;animation:none}
+dialog.wide[open]{display:flex;flex-direction:column}
+.vbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.vbar h2{font-size:20px;margin:0}
+.vbar .sub{margin:0;font-size:12.5px}
+.viewer{flex:1 1 auto;min-height:0;overflow:auto;padding:16px;background:#e2e8f0;user-select:none;-webkit-user-select:none;transition:filter .15s}
+.viewer.blur{filter:blur(22px)}
+.vpage{display:block;width:100%;max-width:900px;height:auto;margin:0 auto 12px;background:#fff;box-shadow:var(--sh-1);pointer-events:none;-webkit-user-drag:none;min-height:200px}
+@media print{body{display:none!important}}
+
+/* Multi-book picker */
+.pick{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:6px}
+.pick label{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.pick label:hover{background:#fff}
+.pick label.off{opacity:.55;cursor:not-allowed}
+.pick input{width:auto;padding:0;box-shadow:none;accent-color:var(--teal)}
+.pick-tools{display:flex;gap:8px;margin:6px 0 8px}
+.pick-tools button{padding:4px 10px;font-size:12px}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:26px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:#fff;
+  padding:12px 22px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:500;
+  max-width:90vw;
+  display:none;
+  z-index:99;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--sh-2);
+  animation:rise .2s cubic-bezier(.16,1,.3,1);
+}
+#toast.err{background:var(--red);border-color:rgba(255,255,255,.2)}
+.hide{display:none!important}
+
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Small screens */
+@media (max-width:640px){
+  header{padding:0 16px;gap:8px}
+  .brand{width:100%;padding:14px 0 0}
+  nav button{padding:8px 10px}
+  .who{width:100%;justify-content:space-between;padding-bottom:10px}
+  main{margin:20px auto;padding:0 14px}
+  .bar input{max-width:none;width:100%}
+  th,td{padding:12px}
+  .kv{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="authView" class="auth hide">
+  <div class="auth-hero">
+    <div class="auth-logo">
+      <span class="auth-logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H11v15.5H4.5A2.5 2.5 0 0 0 2 22V6.5z"></path>
+          <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H13v15.5h6.5A2.5 2.5 0 0 1 22 22V6.5z"></path>
+          <circle cx="12" cy="4" r="1.5" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </span>
+      <span class="auth-logo-text">
+        <span>ScholarSphere</span>
+        <span class="auth-logo-sub">Digital Research Library</span>
+      </span>
+    </div>
+    <h2>Read. Learn. Discover.</h2>
+    <p>Books, journals and research papers, with access you control.</p>
+    <ul>
+      <li>Secure sign-in with JWT</li>
+      <li>Permission-based reading</li>
+      <li>Your reading history, saved</li>
+    </ul>
+  </div>
+
+  <div class="auth-card">
+    <h1 id="authTitle">Welcome back</h1>
+    <div class="sub" id="authSub">Sign in to continue to ScholarSphere.</div>
+    <div class="tabs">
+      <button id="tLogin" class="on" onclick="authMode(&#39;login&#39;)">Sign in</button>
+      <button id="tReg" onclick="authMode(&#39;register&#39;)">Create account</button>
+    </div>
+    <label for="u">Username</label>
+    <input id="u" autocomplete="username" placeholder="Enter your username">
+    <label for="p">Password</label>
+    <div class="pw">
+      <input id="p" type="password" autocomplete="current-password" placeholder="Enter your password">
+      <button type="button" class="eye" onclick="togglePw(this)">Show</button>
+    </div>
+    <label for="ca">Captcha</label>
+    <div class="cap">
+      <span id="capQ" class="capq">Loading…</span>
+      <input id="ca" inputmode="numeric" autocomplete="off" placeholder="Answer">
+      <button type="button" onclick="loadCaptcha()" title="New question">↻</button>
+    </div>
+    <button class="pri" id="authBtn" onclick="submitAuth()">Sign in</button>
+  </div>
+</section>
+
+<div id="appView" class="hide">
+  <header>
+    <div class="brand">ScholarSphere</div>
+    <nav id="nav"></nav>
+    <div class="who"><span id="uname"></span><span class="badge" id="urole"></span><button onclick="logout()">Sign out</button></div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ---------- Settings ---------- */
+const GATEWAY = 'http://localhost:8080';   // api-gateway
+const BOOK_TYPES = ['Book','Journal','Article','Thesis'];
+
+/* ---------- State ---------- */
+let token = null, me = null, view = 'books', mode = 'login';
+let books = [], filter = '', filterType = '', filterYearFrom = '', filterYearTo = '', sortBy = 'id-asc', advOpen = false, activeInput = null, viewMode = 'table';
+try { token = sessionStorage.getItem('ss_token'); } catch (e) {}
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg, err) {
+  const t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block';
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 6000);
+}
+function decode(t) {
+  try {
+    const p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    let r = p.role || (p.roles && [].concat(p.roles)[0]) || (p.authorities && [].concat(p.authorities)[0]) || 'USER';
+    if (typeof r === 'object') r = r.authority || 'USER';
+    if (p.exp && p.exp * 1000 < Date.now()) return null;
+    return { name: p.sub, role: String(r).replace('ROLE_', '').toUpperCase() };
+  } catch (e) { return null; }
+}
+const isAdmin = () => me && me.role === 'ADMIN';
+const fmtDate = s => s ? new Date(s).toLocaleString() : '';
+
+async function api(path, { method = 'GET', body } = {}) {
+  const h = {};
+  if (token) h.Authorization = 'Bearer ' + token;
+  if (body) h['Content-Type'] = 'application/json';
+  let res;
+  try {
+    res = await fetch(GATEWAY + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  } catch (e) {
+    throw Object.assign(new Error('Cannot reach the gateway at ' + GATEWAY + '. Check that it is running and that CORS allows this page.'), { status: 0 });
+  }
+  const text = await res.text();
+  let data = text;
+  try { data = JSON.parse(text); } catch (e) {}
+  if (!res.ok) {
+    // Sign out only if the token itself is expired or unreadable.
+    if (res.status === 401 && token && !decode(token)) {
+      logout(true);
+      throw Object.assign(new Error('Your session expired. Sign in again.'), { status: 401 });
+    }
+    const msg = (data && data.message) ||
+      (res.status === 401 ? 'Request rejected (401) for ' + path + '. The token was not accepted by that service.' :
+       res.status === 403 ? 'You do not have permission to do that.' :
+       'Request failed (' + res.status + ') for ' + path + '.');
+    throw Object.assign(new Error(msg), { status: res.status });
+  }
+  return data;
+}
+
+/* ---------- Auth ---------- */
+function authMode(m) {
+  mode = m;
+  $('tLogin').className = m === 'login' ? 'on' : '';
+  $('tReg').className = m === 'register' ? 'on' : '';
+  $('authBtn').textContent = m === 'login' ? 'Sign in' : 'Create account';
+  $('authTitle').textContent = m === 'login' ? 'Welcome back' : 'Create your account';
+  $('authSub').textContent = m === 'login' ? 'Sign in to continue to ScholarSphere.' : 'Join to browse and read books.';
+}
+function togglePw(btn) {
+  const p = $('p'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Hide' : 'Show';
+}
+let captchaId = null;
+async function loadCaptcha() {
+  $('ca').value = '';
+  $('capQ').textContent = '…';
+  try {
+    const c = await api('/auth/captcha');
+    captchaId = c.captchaId;
+    $('capQ').textContent = c.question + ' = ?';
+  } catch (e) {
+    captchaId = null;
+    $('capQ').textContent = 'Unavailable';
+    toast(e.message, true);
+  }
+}
+async function submitAuth() {
+  const username = $('u').value.trim(), password = $('p').value;
+  const captchaAnswer = $('ca').value.trim();
+  if (!username || !password) return toast('Enter a username and a password.', true);
+  if (!captchaAnswer) return toast('Solve the captcha first.', true);
+  const btn = $('authBtn'), prev = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = mode === 'register' ? 'Creating account…' : 'Signing in…';
+  const body = { username, password, captchaId, captchaAnswer };
+  try {
+    if (mode === 'register') {
+      await api('/auth/register', { method: 'POST', body });
+    }
+    const t = await api('/auth/login', { method: 'POST', body });
+    startSession(typeof t === 'string' ? t.replace(/^"|"$/g, '') : t.token);
+  } catch (e) {
+    toast(e.status === 409 ? 'That username is taken. Choose another.'
+        : e.status === 400 ? 'Wrong or expired captcha. Try the new question.'
+        : e.status === 401 ? 'Wrong username or password.'
+        : e.message, true);
+    loadCaptcha();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prev;
+  }
+}
+function startSession(t) {
+  const info = decode(t);
+  if (!info) return toast('The server returned a token this page cannot read.', true);
+  token = t; me = info;
+  try { sessionStorage.setItem('ss_token', t); } catch (e) {}
+  $('p').value = '';
+  view = 'books';
+  show();
+}
+function logout(expired) {
+  token = null; me = null;
+  try { sessionStorage.removeItem('ss_token'); } catch (e) {}
+  show();
+  if (expired) toast('Your session expired. Sign in again.', true);
+}
+function show() {
+  const on = !!me;
+  $('authView').classList.toggle('hide', on);
+  $('appView').classList.toggle('hide', !on);
+  if (!on) { loadCaptcha(); return; }
+  $('uname').textContent = me.name;
+  $('urole').textContent = me.role;
+  const tabs = [['books', 'Books'], ['my', 'My history']];
+  if (isAdmin()) tabs.push(['perms', 'Permissions'], ['usage', 'All usage']);
+  $('nav').innerHTML = tabs.map(([k, l]) => `<button class="${view === k ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join('');
+  render();
+}
+function go(v) { view = v; show(); }
+
+/* ---------- Dialog helpers ---------- */
+function form(title, fields, vals, onSave) {
+  const d = $('dlg');
+  d.innerHTML = `<h2>${esc(title)}</h2><form method="dialog" id="f">` + fields.map(f => {
+    const v = vals[f.k] ?? '';
+    const input = f.opts
+      ? `<select name="${f.k}">${f.opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : f.area ? `<textarea name="${f.k}" rows="3">${esc(v)}</textarea>`
+      : f.type === 'file' ? `<input name="${f.k}" type="file" accept="application/pdf">`
+      : `<input name="${f.k}" type="${f.type || 'text'}" value="${esc(v)}" ${f.req ? 'required' : ''}>`;
+    return `<label>${esc(f.label)}</label>${input}`;
+  }).join('') + `<div class="row"><button type="button" onclick="dlg.close()">Cancel</button><button class="pri" type="submit">Save</button></div></form>`;
+  d.querySelector('form').onsubmit = async ev => {
+    ev.preventDefault();
+    const o = {};
+    fields.forEach(f => {
+      const el = ev.target.elements[f.k];
+      if (f.type === 'file') { o[f.k] = el.files[0] || null; return; }
+      let v = el.value;
+      if (f.type === 'number') v = v === '' ? null : Number(v);
+      o[f.k] = v;
+    });
+    try { await onSave(o); d.close(); } catch (e) { toast(e.message, true); }
+  };
+  d.showModal();
+}
+function confirmBox(msg, onYes) {
+  const d = $('dlg');
+  d.innerHTML = `<h2>${esc(msg)}</h2><div class="row"><button onclick="dlg.close()">Cancel</button><button class="pri" id="yes">Delete</button></div>`;
+  $('yes').onclick = async () => { try { await onYes(); d.close(); } catch (e) { toast(e.message, true); } };
+  d.showModal();
+}
+const dlg = $('dlg');
+
+/* ---------- Rendering ---------- */
+async function render() {
+  const m = $('main');
+  m.innerHTML = '<div class="panel skel-wrap"><div class="skel" style="width:28%"></div><div class="skel" style="width:100%"></div><div class="skel" style="width:92%"></div><div class="skel" style="width:76%"></div></div>';
+  try {
+    if (view === 'books') await renderBooks(m);
+    else if (view === 'my') await renderUsage(m, '/usage/my-history', 'My reading history', false);
+    else if (view === 'usage') await renderUsage(m, '/usage/history', 'All usage history', true);
+    else if (view === 'perms') await renderPerms(m);
+  } catch (e) { if (me) m.innerHTML = `<div class="panel empty">${esc(e.message)}</div>`; }
+}
+
+/* Books */
+async function renderBooks(m) {
+  books = await api('/content');
+  drawBooks(m);
+}
+function resetBookFilters() {
+  filter = '';
+  filterType = '';
+  filterYearFrom = '';
+  filterYearTo = '';
+  sortBy = 'id-asc';
+  activeInput = null;
+  drawBooks();
+}
+function drawBooks(m) {
+  m = m || $('main');
+  const q = filter.trim().toLowerCase();
+  const yFrom = filterYearFrom !== '' ? Number(filterYearFrom) : null;
+  const yTo = filterYearTo !== '' ? Number(filterYearTo) : null;
+
+  const list = books.filter(b => {
+    if (q && ![b.title, b.author, b.contentType, b.description, b.publicationYear].join(' ').toLowerCase().includes(q)) return false;
+    if (filterType && b.contentType !== filterType) return false;
+    if (yFrom !== null && (b.publicationYear == null || Number(b.publicationYear) < yFrom)) return false;
+    if (yTo !== null && (b.publicationYear == null || Number(b.publicationYear) > yTo)) return false;
+    return true;
+  }).sort((a, b) => {
+    if (sortBy === 'year-desc') return (b.publicationYear || 0) - (a.publicationYear || 0);
+    if (sortBy === 'year-asc') return (a.publicationYear || 9999) - (b.publicationYear || 9999);
+    if (sortBy === 'title-asc') return String(a.title || '').localeCompare(String(b.title || ''));
+    if (sortBy === 'author-asc') return String(a.author || '').localeCompare(String(b.author || ''));
+    return (a.id || 0) - (b.id || 0);
+  });
+
+  const activeCount = (filterType ? 1 : 0) + (filterYearFrom !== '' ? 1 : 0) + (filterYearTo !== '' ? 1 : 0) + (sortBy !== 'id-asc' ? 1 : 0);
+  const hasAnyFilter = !!(q || activeCount);
+  const admin = isAdmin();
+
+  const chips = [];
+  if (filter.trim()) chips.push(`<span class="chip">Search: "${esc(filter.trim())}" <button type="button" aria-label="Clear search" onclick="filter='';activeInput=null;drawBooks()">×</button></span>`);
+  if (filterType) chips.push(`<span class="chip">Type: ${esc(filterType)} <button type="button" aria-label="Clear type" onclick="filterType='';drawBooks()">×</button></span>`);
+  if (filterYearFrom !== '' || filterYearTo !== '') chips.push(`<span class="chip">Year: ${esc(filterYearFrom || '…')}–${esc(filterYearTo || '…')} <button type="button" aria-label="Clear year" onclick="filterYearFrom='';filterYearTo='';drawBooks()">×</button></span>`);
+  if (sortBy !== 'id-asc') {
+    const sortLabels = {'year-desc':'Newest first','year-asc':'Oldest first','title-asc':'Title A–Z','author-asc':'Author A–Z'};
+    chips.push(`<span class="chip">Sort: ${esc(sortLabels[sortBy] || sortBy)} <button type="button" aria-label="Reset sort" onclick="sortBy='id-asc';drawBooks()">×</button></span>`);
+  }
+
+  const totalBooks = books.length;
+  const bookCount = books.filter(b => b.contentType === 'Book').length;
+  const journalCount = books.filter(b => b.contentType === 'Journal').length;
+  const paperCount = books.filter(b => b.contentType === 'Article' || b.contentType === 'Thesis').length;
+
+  m.innerHTML = `<div class="bar">
+    <h2>Books</h2>
+    <div class="bar-actions">
+      <input id="q" placeholder="Search title, author, or topic… (/)" value="${esc(filter)}" oninput="filter=this.value;activeInput='q';drawBooks()">
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button type="button" class="${viewMode === 'table' ? 'on' : ''}" onclick="viewMode='table';activeInput=null;drawBooks()">Table</button>
+        <button type="button" class="${viewMode === 'grid' ? 'on' : ''}" onclick="viewMode='grid';activeInput=null;drawBooks()">Cards</button>
+      </div>
+      <button type="button" class="filter-btn ${advOpen || activeCount ? 'active' : ''}" onclick="advOpen=!advOpen;activeInput=null;drawBooks()">Filters${activeCount ? ` <span class="filter-count">${activeCount}</span>` : ''}</button>
+      ${admin ? '<button class="pri" onclick="editBook()">Add book</button>' : ''}
+    </div>
+  </div>
+  ${totalBooks ? `<div class="stats">
+    <div class="stat ${!filterType ? 'on' : ''}" onclick="filterType='';drawBooks()"><div class="stat-k">Total Catalog</div><div class="stat-v">${totalBooks}</div></div>
+    <div class="stat ${filterType === 'Book' ? 'on' : ''}" onclick="filterType=filterType==='Book'?'':'Book';drawBooks()"><div class="stat-k">Books</div><div class="stat-v">${bookCount}</div></div>
+    <div class="stat ${filterType === 'Journal' ? 'on' : ''}" onclick="filterType=filterType==='Journal'?'':'Journal';drawBooks()"><div class="stat-k">Journals</div><div class="stat-v">${journalCount}</div></div>
+    <div class="stat ${filterType === 'Article' ? 'on' : ''}" onclick="filterType=filterType==='Article'?'':'Article';drawBooks()"><div class="stat-k">Articles &amp; Theses</div><div class="stat-v">${paperCount}</div></div>
+  </div>` : ''}
+  ${advOpen ? `<div class="adv-bar">
+    <div class="adv-grid">
+      <div class="adv-field">
+        <label>Content type</label>
+        <div class="type-pills">
+          <button type="button" class="${!filterType ? 'on' : ''}" onclick="filterType='';drawBooks()">All</button>
+          ${BOOK_TYPES.map(t => `<button type="button" class="${filterType === t ? 'on' : ''}" onclick="filterType='${esc(t)}';drawBooks()">${esc(t)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="adv-field">
+        <label>Publication year</label>
+        <div class="year-range">
+          <input id="yFrom" type="number" placeholder="From" value="${esc(filterYearFrom)}" oninput="filterYearFrom=this.value;activeInput='yFrom';drawBooks()">
+          <span>–</span>
+          <input id="yTo" type="number" placeholder="To" value="${esc(filterYearTo)}" oninput="filterYearTo=this.value;activeInput='yTo';drawBooks()">
+        </div>
+      </div>
+      <div class="adv-field">
+        <label for="sortSel">Sort results</label>
+        <select id="sortSel" onchange="sortBy=this.value;activeInput=null;drawBooks()">
+          <option value="id-asc" ${sortBy === 'id-asc' ? 'selected' : ''}>Default (ID)</option>
+          <option value="year-desc" ${sortBy === 'year-desc' ? 'selected' : ''}>Year: Newest first</option>
+          <option value="year-asc" ${sortBy === 'year-asc' ? 'selected' : ''}>Year: Oldest first</option>
+          <option value="title-asc" ${sortBy === 'title-asc' ? 'selected' : ''}>Title: A to Z</option>
+          <option value="author-asc" ${sortBy === 'author-asc' ? 'selected' : ''}>Author: A to Z</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" onclick="resetBookFilters()">Reset</button>
+      </div>
+    </div>
+  </div>` : ''}
+  ${books.length ? `<div class="results-meta">
+    <span>Showing <b>${list.length}</b> of <b>${books.length}</b> ${books.length === 1 ? 'title' : 'titles'}</span>
+    ${chips.length ? `<div class="chips">${chips.join('')}<button type="button" style="border:0;background:none;padding:2px 6px;color:var(--teal);font-size:12.5px;box-shadow:none" onclick="resetBookFilters()">Clear all</button></div>` : ''}
+  </div>` : ''}
+  ${list.length ? (viewMode === 'grid'
+    ? `<div class="cards">${list.map(b => `<article class="card">
+        <div class="card-top"><span class="tag">${esc(b.contentType)}</span><span class="card-year">${esc(b.publicationYear || '—')}</span></div>
+        <div><div class="t">${esc(b.title)}</div><div class="sub">${esc(b.author)}</div></div>
+        <div class="card-desc">${esc(b.description) || 'No description provided.'}</div>
+        <div class="card-act"><button class="pri" onclick="readBook(${b.id})">Read</button>${admin ? `<button onclick="editBook(${b.id})">Edit</button><button class="del" onclick="delBook(${b.id})">Delete</button>` : ''}</div>
+      </article>`).join('')}</div>`
+    : `<div class="panel"><table><tr><th>ID</th><th>Title</th><th>Type</th><th>Year</th><th></th></tr>${list.map(b => `
+      <tr><td>${b.id}</td><td><div class="t">${esc(b.title)}</div><div class="sub">${esc(b.author)}</div>${b.description ? `<div class="sub">${esc(b.description)}</div>` : ''}</td>
+      <td><span class="tag">${esc(b.contentType)}</span></td><td>${esc(b.publicationYear)}</td>
+      <td class="act"><button class="pri" onclick="readBook(${b.id})">Read</button>${admin ? `<button onclick="editBook(${b.id})">Edit</button><button class="del" onclick="delBook(${b.id})">Delete</button>` : ''}</td></tr>`).join('')}</table></div>`)
+    : `<div class="panel"><div class="empty">${books.length ? `No books match your active filters.${hasAnyFilter ? ' <button type="button" style="margin-left:8px" onclick="resetBookFilters()">Reset filters</button>' : ''}` : (admin ? 'No books yet. Add the first one.' : 'No books have been added yet.')}</div></div>`}`;
+
+  if (activeInput && $(activeInput)) {
+    const el = $(activeInput);
+    el.focus();
+    if (el.type === 'text' || el.type === '') {
+      const len = el.value.length;
+      el.setSelectionRange(len, len);
+    }
+  }
+}
+function editBook(id) {
+  const b = books.find(x => x.id === id) || {};
+  form(id ? 'Edit book' : 'Add book', [
+    { k: 'title', label: 'Title', req: true },
+    { k: 'author', label: 'Author', req: true },
+    { k: 'contentType', label: 'Type', opts: BOOK_TYPES },
+    { k: 'publicationYear', label: 'Publication year', type: 'number' },
+    { k: 'description', label: 'Description', area: true },
+    { k: 'pdf', label: id ? 'Replace PDF document (optional)' : 'PDF document (optional, max 25 MB)', type: 'file' }
+  ], b, async o => {
+    const pdf = o.pdf;
+    delete o.pdf;
+    if (pdf && pdf.size > 25 * 1024 * 1024) throw new Error('The PDF is larger than 25 MB.');
+    const saved = await api(id ? '/content/' + id : '/content', { method: id ? 'PUT' : 'POST', body: o });
+    let bookId = id || (saved && saved.id);
+    if (pdf) {
+      if (!bookId) {
+        // fallback if the server did not return the new book
+        const all = await api('/content');
+        const mine = all.filter(x => x.title === o.title && x.author === o.author);
+        bookId = mine.length ? Math.max(...mine.map(x => x.id)) : null;
+      }
+      try {
+        await uploadPdf(bookId, pdf);
+        toast((id ? 'Book updated' : 'Book added') + ' with PDF.');
+      } catch (e) {
+        toast('Book saved, but the PDF failed: ' + e.message, true);
+      }
+    } else {
+      toast(id ? 'Book updated.' : 'Book added.');
+    }
+    await render();
+  });
+}
+async function uploadPdf(id, file) {
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await fetch(GATEWAY + '/content/' + id + '/pdf', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token },
+    body: fd
+  });
+  if (!res.ok) {
+    throw new Error(res.status === 403 ? 'Only the admin can upload.'
+      : res.status === 400 ? 'That file is not a valid PDF.'
+      : 'Upload failed (' + res.status + ').');
+  }
+  return res.json();
+}
+function delBook(id) {
+  const b = books.find(x => x.id === id);
+  confirmBox('Delete "' + b.title + '"?', async () => { await api('/content/' + id, { method: 'DELETE' }); toast('Book deleted.'); await render(); });
+}
+async function readBook(id) {
+  const b = books.find(x => x.id === id);
+  try {
+    const r = await api('/access/check?contentId=' + id);
+    if (r && typeof r === 'object' && r.accessGranted === false) {
+      return toast(r.message || 'You do not have permission to read this book.', true);
+    }
+  } catch (e) {
+    return toast(e.status === 403 ? 'You do not have permission to read this book.' : e.message, true);
+  }
+  let info = null, infoErr = '';
+  try { info = await api('/content/' + id + '/pdf/info'); }
+  catch (e) { infoErr = e.message; }
+  if (info && info.pages) {
+    openViewer(b, info.pages);
+  } else {
+    const d = $('dlg');
+    d.innerHTML = `<h2>${esc(b.title)}</h2><div class="sub">${esc(b.author)}</div>
+      <div class="kv"><b>Type</b><span><span class="tag">${esc(b.contentType)}</span></span><b>Year</b><span>${esc(b.publicationYear || '—')}</span><b>About</b><span>${esc(b.description) || 'No description.'}</span></div>
+      <div class="sub" style="margin-top:12px">No PDF could be loaded for this book. ${esc(infoErr)}</div>
+      <div class="row"><button type="button" onclick="copyCitation(${b.id})">Copy citation</button><button class="pri" onclick="dlg.close()">Close</button></div>`;
+    d.showModal();
+  }
+  try {
+    await api('/usage/track', { method: 'POST', body: { contentId: id, activityType: 'READ', details: 'Read "' + b.title + '"' } });
+  } catch (e) { toast('You can read this book, but the read was not recorded: ' + e.message, true); }
+}
+function copyCitation(id) {
+  const b = books.find(x => x.id === id);
+  if (!b) return;
+  const cite = `${b.author || 'Unknown'} (${b.publicationYear || 'n.d.'}). ${b.title}. ScholarSphere.`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cite).then(() => toast('Citation copied to clipboard.')).catch(() => toast(cite));
+  } else {
+    toast(cite);
+  }
+}
+
+/* ---------- Protected PDF viewer ---------- */
+let viewerUrls = [];
+function openViewer(b, pages) {
+  const d = $('dlg');
+  d.classList.add('wide');
+  d.innerHTML = `<div class="vbar">
+      <div><h2>${esc(b.title)}</h2><div class="sub">${esc(b.author)} · ${pages} pages · Protected edition · Watermarked for ${esc(me.name)}</div></div>
+      <button type="button" class="pri" onclick="dlg.close()">Close ✕</button>
+    </div>
+    <div class="viewer" id="vw"></div>`;
+  d.showModal();
+  const vw = $('vw');
+  vw.addEventListener('contextmenu', e => e.preventDefault());
+  vw.addEventListener('dragstart', e => e.preventDefault());
+  (async () => {
+    for (let n = 1; n <= pages; n++) {
+      if (!dlg.open) break;
+      const img = new Image();
+      img.className = 'vpage';
+      img.draggable = false;
+      vw.appendChild(img);
+      try {
+        const r = await fetch(GATEWAY + '/content/' + b.id + '/pdf/page/' + n, { headers: { Authorization: 'Bearer ' + token } });
+        if (!r.ok) throw new Error('Page ' + n + ' failed (' + r.status + ')');
+        const u = URL.createObjectURL(await r.blob());
+        viewerUrls.push(u);
+        img.src = u;
+        img.style.minHeight = '0';
+      } catch (e) { toast(e.message, true); break; }
+    }
+  })();
+}
+let shieldHold = false;
+function lockViewer(msg) {
+  const v = $('vw');
+  if (!v || !dlg.open) return;
+  shieldHold = true;
+  v.classList.add('blur');
+  if (msg) toast(msg, true);
+}
+dlg.addEventListener('close', () => {
+  shieldHold = false;
+  dlg.classList.remove('wide');
+  viewerUrls.forEach(u => URL.revokeObjectURL(u));
+  viewerUrls = [];
+});
+// Window loses focus (Snipping Tool overlay, switching apps, screen-share pickers)
+window.addEventListener('blur', () => lockViewer());
+document.addEventListener('visibilitychange', () => { if (document.hidden) lockViewer(); });
+// Stay hidden until the user clicks the document again
+window.addEventListener('focus', () => { if (shieldHold) toast('Click the document to continue reading.'); });
+document.addEventListener('click', e => {
+  const v = $('vw');
+  if (shieldHold && v && e.target.closest('dialog')) { shieldHold = false; v.classList.remove('blur'); }
+});
+// Capture shortcuts
+document.addEventListener('keydown', e => {
+  if (!dlg.open || !$('vw')) return;
+  const k = e.key.toLowerCase();
+  const snip = e.key === 'PrintScreen'
+    || (e.metaKey && e.shiftKey && k === 's')
+    || (e.metaKey && e.shiftKey && ['Digit3', 'Digit4', 'Digit5'].includes(e.code))
+    || ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].includes(k));
+  if (snip) {
+    e.preventDefault();
+    lockViewer('Screenshots, saving and printing are disabled for protected documents.');
+  }
+});
+document.addEventListener('keyup', e => {
+  if (e.key === 'PrintScreen' && dlg.open && $('vw')) {
+    lockViewer('Screenshots are disabled for protected documents.');
+    try { navigator.clipboard.writeText('Protected content'); } catch (_) {}
+  }
+});
+
+/* Usage */
+async function renderUsage(m, path, title, admin) {
+  const rows = await api(path);
+  m.innerHTML = `<div class="bar"><h2>${title}</h2></div><div class="panel">${rows.length ? `<table><tr><th>When</th>${admin ? '<th>User</th>' : ''}<th>Book ID</th><th>Activity</th><th>Details</th>${admin ? '<th></th>' : ''}</tr>${rows.map(r => `
+    <tr><td>${esc(fmtDate(r.occurredAt))}</td>${admin ? `<td>${esc(r.username)}</td>` : ''}<td>${esc(r.contentId)}</td><td><span class="tag">${esc(r.activityType)}</span></td><td>${esc(r.details)}</td>
+    ${admin ? `<td class="act"><button class="del" onclick="delUsage(${r.id})">Delete</button></td>` : ''}</tr>`).join('')}</table>`
+    : `<div class="empty">${admin ? 'No activity recorded yet.' : 'You have not read any books yet. Open Books and select Read.'}</div>`}</div>`;
+}
+function delUsage(id) {
+  confirmBox('Delete this usage record?', async () => { await api('/usage/history/' + id, { method: 'DELETE' }); toast('Record deleted.'); await render(); });
+}
+
+/* Permissions */
+let perms = [];
+async function renderPerms(m) {
+  perms = await api('/access/permissions');
+  try { books = await api('/content'); } catch (e) {}
+  m.innerHTML = `<div class="bar"><h2>Permissions</h2><button class="pri" onclick="editPerm()">Grant permission</button></div>
+  <div class="panel">${perms.length ? `<table><tr><th>User</th><th>Book</th><th>Permission</th><th>Status</th><th></th></tr>${perms.map(p => `
+    <tr><td>${esc(p.username)}</td><td>${esc(p.contentId)} <span class="sub">${esc((books.find(b => b.id === p.contentId) || {}).title || '')}</span></td><td>${esc(p.permissionType)}</td>
+    <td><span class="tag ${p.status === 'GRANTED' ? '' : p.status === 'REVOKED' ? 'no' : 'warn'}">${esc(p.status)}</span></td>
+    <td class="act"><button onclick="editPerm(${p.id})">Edit</button><button class="del" onclick="delPerm(${p.id})">Revoke</button></td></tr>`).join('')}</table>`
+    : '<div class="empty">No permissions yet. Grant one so a user can read a book.</div>'}</div>`;
+}
+async function editPerm(id) {
+  const p = perms.find(x => x.id === id);
+  let names, list;
+  try {
+    names = await api('/auth/users');
+    list = await api('/content');
+  } catch (e) { return toast('Could not load data: ' + e.message, true); }
+  if (p && p.username && !names.includes(p.username)) names.push(p.username);
+  if (!names.length) return toast('No users exist yet. Ask someone to create an account first.', true);
+  if (!list.length) return toast('No books exist yet. Add a book first.', true);
+
+  /* Edit one existing permission: no permission dropdown, it is always READ */
+  if (p) {
+    const labels = list.map(b => b.id + ' - ' + b.title);
+    const current = list.find(b => b.id === p.contentId);
+    const vals = { ...p, contentId: current ? current.id + ' - ' + current.title : '' };
+    return form('Edit permission', [
+      { k: 'username', label: 'Username', opts: names },
+      { k: 'contentId', label: 'Book', opts: labels },
+      { k: 'status', label: 'Status', opts: ['GRANTED', 'REVOKED'] }
+    ], vals, async o => {
+      o.contentId = Number(String(o.contentId).split(' - ')[0]);
+      o.permissionType = 'READ';
+      await api('/access/permissions/' + id, { method: 'PUT', body: o });
+      toast('Permission updated.');
+      await render();
+    });
+  }
+
+  /* Grant: one user, many books at once */
+  const d = $('dlg');
+  d.innerHTML = `<h2>Grant permission</h2>
+    <div class="sub">Permission: READ</div>
+    <label for="gpUser">Username</label>
+    <select id="gpUser">${names.map(n => `<option>${esc(n)}</option>`).join('')}</select>
+    <label>Books <span id="gpCount" style="text-transform:none;letter-spacing:0"></span></label>
+    <div class="pick-tools"><button type="button" id="gpAll">Select all</button><button type="button" id="gpNone">Clear</button></div>
+    <div class="pick" id="gpList"></div>
+    <label for="gpStatus">Status</label>
+    <select id="gpStatus"><option>GRANTED</option><option>REVOKED</option></select>
+    <div class="row"><button type="button" onclick="dlg.close()">Cancel</button><button class="pri" id="gpSave">Save</button></div>`;
+
+  const drawList = () => {
+    const user = $('gpUser').value;
+    const taken = new Set(perms.filter(x => x.username === user).map(x => x.contentId));
+    $('gpList').innerHTML = list.map(b => {
+      const has = taken.has(b.id);
+      return `<label class="${has ? 'off' : ''}"><input type="checkbox" value="${b.id}" ${has ? 'disabled' : ''}>
+        <span>${esc(b.id + ' - ' + b.title)}${has ? ' <span class="sub">(already has a permission)</span>' : ''}</span></label>`;
+    }).join('');
+    count();
+  };
+  const boxes = () => [...$('gpList').querySelectorAll('input[type=checkbox]:not(:disabled)')];
+  const count = () => { const n = boxes().filter(x => x.checked).length; $('gpCount').textContent = n ? '(' + n + ' selected)' : ''; };
+
+  $('gpUser').onchange = drawList;
+  $('gpList').onchange = count;
+  $('gpAll').onclick = () => { boxes().forEach(x => x.checked = true); count(); };
+  $('gpNone').onclick = () => { boxes().forEach(x => x.checked = false); count(); };
+  drawList();
+
+  $('gpSave').onclick = async () => {
+    const username = $('gpUser').value, status = $('gpStatus').value;
+    const ids = boxes().filter(x => x.checked).map(x => Number(x.value));
+    if (!ids.length) return toast('Select at least one book.', true);
+    $('gpSave').disabled = true;
+    let ok = 0, failed = [];
+    for (const contentId of ids) {
+      try {
+        await api('/access/permissions', { method: 'POST', body: { username, contentId, permissionType: 'READ', status } });
+        ok++;
+      } catch (e) { failed.push(contentId + ' (' + e.message + ')'); }
+    }
+    d.close();
+    if (failed.length) toast(ok + ' granted, ' + failed.length + ' failed: ' + failed.join(', '), true);
+    else toast(ok + (ok === 1 ? ' permission' : ' permissions') + ' granted to ' + username + '.');
+    await render();
+  };
+  d.showModal();
+}
+function delPerm(id) {
+  confirmBox('Revoke and delete this permission?', async () => { await api('/access/permissions/' + id, { method: 'DELETE' }); toast('Permission revoked.'); await render(); });
+}
+
+/* ---------- Start ---------- */
+$('p').addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); });
+$('ca').addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && me && view === 'books' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    const q = $('q');
+    if (q) { e.preventDefault(); q.focus(); }
+  }
+});
+if (token) me = decode(token);
+if (!me) token = null;
+show();
+</script>
+
+
+</body></html>
